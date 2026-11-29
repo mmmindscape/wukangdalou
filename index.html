@@ -84,8 +84,14 @@ body.hide-chrome{background:var(--paper)}
    visible and positioned over the fullscreen drawing. */
 /* a tap on the stage in portrait while fullscreen reveals just the info card, floating over the drawing;
    never the camera-view list or the toolbar (both stay hidden -- see the unconditional portrait rule below). */
-body.hide-chrome.tap-open .rail{display:block!important;position:absolute;left:0;top:0;right:0;z-index:40;
-  max-height:60vh;background:var(--paper);padding:9px 9px 0 9px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+/* v22: the info card's buttons (season chips, the special-scenes dropdown...) weren't clickable through a tap --
+   .hide-chrome .stage sits at z-index:50 and covers the full screen (position:fixed inset:0); the tap-open
+   rail was only z-index:40, so any touch landing in that overlapping region actually hit the canvas underneath
+   (and its own pointer/tap handling) instead of the rail's buttons. Raise the rail's z-index above the stage's
+   so it is unambiguously on top, and switch position:absolute to position:fixed so it isn't repositioned by
+   fullscreen's own fixed-position stage changing the page's containing-block layout. */
+body.hide-chrome.tap-open .rail{display:block!important;position:fixed;left:0;top:0;right:0;z-index:65;
+  max-height:60vh;background:var(--paper);padding:9px 9px 0 9px;box-shadow:0 2px 10px rgba(0,0,0,.18);pointer-events:auto}
 .foot>div:last-child{display:none}
 [data-theme="dark"] .top,[data-theme="dark"] .foot{background:var(--panel)}
 [data-theme="dark"] .workspace{background-image:radial-gradient(#2c3a31 .6px,transparent .9px)}

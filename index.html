@@ -66,7 +66,6 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid #afb5a5;border-
  .chip,.events .select-wrap,.events .chip{height:32px}.vbtn{height:32px}.tool,.control-area .tool{height:34px;min-width:34px}.field-key .row{min-height:38px}
 }
 
-/* ---- 武康路 v6：Mini City 时间轴、页面主题（与场景内的昼夜效果是两套独立开关）、隐藏全部界面 ---- */
 .time-row{display:flex;align-items:center;gap:8px;margin-top:10px}
 .time-row input[type=range]{flex:1;accent-color:var(--green)}
 .time-label{font:600 11px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
@@ -79,12 +78,22 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid #afb5a5;border-
 .hide-chrome .stage canvas{border:0!important;box-shadow:none!important}
 .hide-chrome .stage .tools{top:10px!important;right:10px!important}
 body.hide-chrome{background:var(--paper)}
+/* v21: fsBtn now lives in .stage .tools (to the left of the zoom controls, see the template patch below)
+   instead of the top bar, so no special override of .top is needed to keep it reachable in fullscreen --
+   .hide-chrome .stage .tools{top:10px;right:10px} above already keeps the whole toolbar, fsBtn included,
+   visible and positioned over the fullscreen drawing. */
+/* a tap on the stage in portrait while fullscreen reveals just the info card, floating over the drawing;
+   never the camera-view list or the toolbar (both stay hidden -- see the unconditional portrait rule below). */
+body.hide-chrome.tap-open .rail{display:block!important;position:absolute;left:0;top:0;right:0;z-index:40;
+  max-height:60vh;background:var(--paper);padding:9px 9px 0 9px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .foot>div:last-child{display:none}
 [data-theme="dark"] .top,[data-theme="dark"] .foot{background:var(--panel)}
 [data-theme="dark"] .workspace{background-image:radial-gradient(#2c3a31 .6px,transparent .9px)}
 [data-theme="dark"] .chip{background:#26322b;border-color:#3a4a40;color:var(--ink)}
 [data-theme="dark"] .chip:hover,[data-theme="dark"] .tool:hover,[data-theme="dark"] .row:hover,[data-theme="dark"] .vbtn:hover,[data-theme="dark"] .city-nav a:hover{background:#2e3c33}
 [data-theme="dark"] .events .select-wrap{border-color:#3a4a40}
+[data-theme="dark"] .events select{color-scheme:dark;background:#222d27;color:#e7ece4}
+[data-theme="dark"] .events select option{background:#222d27;color:#e7ece4}
 [data-theme="dark"] .events select{color-scheme:dark;background:#222d27;color:#e7ece4}
 [data-theme="dark"] .events select option{background:#222d27;color:#e7ece4}
 [data-theme="dark"] .events .on{background:#3a3326}
@@ -94,29 +103,16 @@ body.hide-chrome{background:var(--paper)}
 [data-theme="dark"] .paper{border-color:#3a4a40}
 [data-theme="dark"] dialog{border-color:#3a4a40}
 [data-theme="dark"] .zoom-value,[data-theme="dark"] .scale,[data-theme="dark"] .map-code{color:var(--muted)}
-/* 第7轮：将底部视角栏（.views）改放到左侧栏，改成纵向列表 */
 .rail .views{flex-direction:column;align-items:stretch;max-width:100%;overflow-x:visible;overflow-y:visible;max-height:none;padding:6px;margin-top:10px;-webkit-mask-image:none;mask-image:none}
 .rail .vbtn{width:100%;text-align:left;height:34px}
 .rail .views::-webkit-scrollbar{display:none}
-/* 第7轮：底部标尺条融入背景，不再是一条实心条 */
-.foot{height:22px!important;border-top:0!important;background:transparent!important;color:var(--muted)!important;font-size:8px!important;opacity:.8}
-.foot svg{width:11px;height:11px}
-/* v10: hide the footer bar entirely and let the drawing fill the space it used to take, so the view isn't
-   shrunk by a thin strip at the bottom in normal (non-H) mode -- closer to how much room H-fullscreen gives. */
 .foot{display:none!important}
 .workspace{height:calc(100% - 64px)!important}
 @media(max-width:760px){.workspace{height:calc(100% - 48px)!important}}
-/* v11: maximize the drawing -- shrink the reserved bottom gap for the floating controls (overlay them instead). */
 .stage{bottom:6px!important}
 .control-area{bottom:6px!important}
 .gesture{display:none!important}
 
-/* v18: portrait-phone fix. The base template only reflows the sidebar into a single stacked column when
-   max-width:760px matches -- on a real phone in portrait that can fail to trigger (the browser's reported CSS
-   width can exceed 760 from zoom/DPI/chrome, or on a larger phone/small tablet), leaving the rail pinned as a
-   left-hand desktop sidebar that covers the whole drawing. Switch on orientation instead of a width guess, so
-   this is reliable regardless of the exact reported width, and scope it tightly to orientation:portrait so
-   landscape (phone or desktop) is completely unaffected -- it keeps exactly the layout from before this fix. */
 @media (orientation: portrait){
  .workspace{display:flex;flex-direction:column;height:calc(100% - 64px)!important}
  .rail{position:relative;inset:auto;overflow-y:auto;overflow-x:visible;width:auto;max-width:none;max-height:30vh;flex:none;padding:9px 9px 0}
@@ -125,18 +121,11 @@ body.hide-chrome{background:var(--paper)}
  .map-code,.mark{display:none}
  .scale{display:none}
  .compass{position:absolute!important;top:8px!important;bottom:auto!important;right:8px!important}
- .views{max-width:100%}
- /* v19: the map was squeezed to a sliver because the info card, the camera-view list, AND the zoom/play/theme
-    toolbar were all stacked above the stage in document flow. Pin the view-chip row and the toolbar to fixed
-    bars at the very bottom of the screen instead (position:fixed escapes the rail's own scroll/height limits
-    regardless of where they sit in the DOM), so the stage/map gets the whole middle of the screen. */
- .rail .views{position:fixed;left:0;right:0;bottom:50px;top:auto;max-width:100%;max-height:none;
-   flex-direction:row;align-items:center;overflow-x:auto;overflow-y:visible;-webkit-mask-image:none;mask-image:none;
-   margin:0;padding:4px 8px;gap:4px;border-radius:0;border-width:1px 0 0 0;box-shadow:0 -2px 8px rgba(0,0,0,.12);
-   background:var(--panel);z-index:45}
- .rail .vbtn{width:auto;flex:none;text-align:center}
- .stage>.tools{position:fixed!important;left:0;right:0;top:auto!important;bottom:0;width:auto;
-   justify-content:center;border-radius:0;border-width:1px 0 0 0;z-index:50}
+ /* v20: on request, the camera-view chip row and the zoom/play/theme toolbar (previously pinned as two fixed
+    bottom bars in v19) are not shown in portrait at all -- only the top fullscreen button and, on tap, the
+    info card remain. The page opens fullscreen (hide-chrome, see page.js) in portrait by default; a tap on
+    the stage reveals just the info card (.rail), never the view list or the toolbar. */
+ .rail .views,.control-area,.stage>.tools{display:none!important}
 }
 
 </style></head><body>
@@ -151,7 +140,7 @@ body.hide-chrome{background:var(--paper)}
 <button class="row" data-f="trees" aria-label="Fly to the registered trees"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m11.2 39.2 10.3-3.3 12.7 3.5-10.2 4Z" fill="#d9d7b3"/><path d="m20.3 27.6 4.8.2-.5 10.4 2.1 1.5-4.3.7-2.8-.7 1.4-1.4Z" fill="#aa7961" stroke="#755748" stroke-width="1.15"/><path d="M10.7 25.4c-3.5-1.3-3.7-6.1.1-8.3-.8-3.7 2.3-7 6-6.7 1.1-4.1 6-5.8 9.9-3.4 3.6-1 7.1 1.8 7.4 5.1 3.2 1.1 4.8 4.4 3.9 7.3 3.5 4.2.4 9.6-4 9.6-2 3.5-6.2 4.8-9.9 2.9-4.8 2.3-9.1.2-9.8-2.7-2.2-.4-3.4-1.7-3.6-3.8Z" fill="#8ca879" stroke="#5b765a" stroke-width="1.3"/><path d="M10.8 21.6c-1.2-2.3.7-4.9 3.1-5.3-.3-2.8 2.1-4.7 4.8-4.4 1.7-3.1 5.2-3.8 7.5-2.1 2.6-.5 4.9 1.1 5.3 3.3-1.8-.2-3.6 1.3-3.9 3.3-3.7-1.1-6.4.9-6.7 3.6-2.2-.1-4 1.2-4.2 3.4-2.1-1.5-3.8-1.7-5.9-1.8Z" fill="#c1ce91"/><path d="m14.2 16.6 2.4-1.2m7.5-3.4 2.6 1m-3.1 11.5 2.4-1.5m5.2-3.5 2.3 1" stroke="#6d885d" stroke-width="1.1" opacity=".8"/></svg><span class="row-label"><strong>Registered trees</strong><small>Amsterdam tree register</small></span><span class="count">43</span><span class="arrow">↗</span></button>
 <button class="row" data-f="bridges" aria-label="Fly to the bridges"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 34.6 14.4-7.2 26.4 3.4-15.1 9.4Z" fill="#a7cecb"/><path d="m7.1 36.8 7.4 1.1m17.3-1.3 5.1-2.7" stroke="#6e9fac" stroke-width="1.2"/><path d="m4.6 27.1 6.5-4c8.2-7 16.1-8 24.4-11.5l6.1 2.4-10.2 7.6-18.9 8.1Z" fill="#e2baa0" stroke="#996b5a" stroke-width="1.2"/><path d="m6.3 26.9 5.7 2.6v6l-5.7-2Z" fill="#b67e6e" stroke="#986352" stroke-width="1.2"/><path d="M12 29.5c9.3-7.5 18.7-10.1 29.6-15.5v8.4l-5.3 2.7c-.8-8.7-11.8-4.4-15 6.8L12 36Z" fill="#d59179" stroke="#986352" stroke-width="1.2"/><path d="M20.9 31.6c2.8-11.2 14.7-15.6 15.9-6.7" stroke="#ffe1b0" stroke-width="2.3"/><path d="M12.1 26.9c9.6-7.3 19.2-10.2 29.3-15.2m-28.8 18 .1-5m7.2.4v-5.5m8-.1v-5.4m7.1 2.5v-5.4m6.1 2.6v-4.2" stroke="#697369" stroke-width="1.2"/></svg><span class="row-label"><strong>Bridges</strong><small>BGT · OpenStreetMap</small></span><span class="count">3</span><span class="arrow">↗</span></button>
 <button class="row" data-f="water" aria-label="Fly to the canals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#75a5ac" stroke-width="1.3"><path d="m4.6 32.4 5.4 1.8 3.6-1.1m10.8 6.1 4.7 1.1 6.3-2m-1.2-7.3 6.9-2.5 3.1.6"/><path d="m7.8 37.2 2.8.8 2.5-.9" opacity=".65"/></g><path d="m5.4 24.9 6.5-4.6 18.9.7 11.5 2-5.5 5-17.9 5.4Z" fill="#e4ae82" stroke="#986b57" stroke-width="1.2"/><path d="m5.4 24.9 13.9 4.2 23-6.1-5.2 6.8-18.1 5.8-8.8-3.4Z" fill="#cc7961" stroke="#965944" stroke-width="1.25"/><path d="m19.3 29.1-.3 6.5 18.1-5.8 5.2-6.8Z" fill="#af6656" stroke="#965944" stroke-width="1.1"/><path d="m13 23.7.4-5.3 4.1-4 12.3 2.8 2.4 5.5-10.9 3.4Z" fill="#f6dfad" stroke="#907959" stroke-width="1.2"/><path d="m13.4 18.4 4.1-4 12.3 2.8-3.7 3.6Z" fill="#f8ebce" stroke="#907959" stroke-width="1.05"/><path d="m15.6 19.6 4.1 1v2.9l-4.1-1Zm6.3 1.5 3.3.8-.4 2.9-2.9-.8Zm5.4-.2 2.1-1.8 1.2 2.9-3.1 1.1Z" fill="#85aaac"/></svg><span class="row-label"><strong>Canals</strong><small>BGT · OpenStreetMap</small></span><span class="count">2</span><span class="arrow">↗</span></button><p class="key-help">点一项，镜头飞到近处。</p></div></section><div class="views" id="views" role="group" aria-label="Camera views"></div></aside>
-<div class="stage" id="stage"><nav class="tools" aria-label="Camera and simulation"><button class="tool play" id="play" aria-label="Pause simulation" title="Pause simulation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3.3"/></svg></button><div class="select-wrap view-select" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg><select id="view" aria-label="Camera view"><option value="iso">Isometric</option><option value="cine">Cinematic</option><option value="bridges">Bridge view</option><option value="quay">Along the quay</option><option value="bird">Bird’s-eye</option><option value="free" hidden>Free view</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div><i class="divider"></i><button class="tool" id="zOut" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><output class="zoom-value" id="zoom">100%</output><button class="tool" id="zIn" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><i class="divider"></i><button class="theme-btn" id="themeBtn" type="button" title="日间／夜间／跟随系统">跟随系统</button></nav><canvas id="fig" tabindex="0" aria-label="Interactive Amsterdam diorama. Use arrow keys to turn, plus and minus to zoom, and Home to reset."></canvas><i aria-hidden="true" class="mark m1"></i><i aria-hidden="true" class="mark m2"></i><i aria-hidden="true" class="mark m3"></i><i aria-hidden="true" class="mark m4"></i><span class="map-code" id="viewName">巡游</span>
+<div class="stage" id="stage"><nav class="tools" aria-label="Camera and simulation"><button class="tool play" id="play" aria-label="Pause simulation" title="Pause simulation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3.3"/></svg></button><div class="select-wrap view-select" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg><select id="view" aria-label="Camera view"><option value="iso">Isometric</option><option value="cine">Cinematic</option><option value="bridges">Bridge view</option><option value="quay">Along the quay</option><option value="bird">Bird’s-eye</option><option value="free" hidden>Free view</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div><button class="tool" id="fsBtn" type="button" title="全屏（H）"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4"/></svg></button><i class="divider"></i><button class="tool" id="zOut" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><output class="zoom-value" id="zoom">100%</output><button class="tool" id="zIn" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><i class="divider"></i><button class="theme-btn" id="themeBtn" type="button" title="日间／夜间／跟随系统">跟随系统</button></nav><canvas id="fig" tabindex="0" aria-label="Interactive Amsterdam diorama. Use arrow keys to turn, plus and minus to zoom, and Home to reset."></canvas><i aria-hidden="true" class="mark m1"></i><i aria-hidden="true" class="mark m2"></i><i aria-hidden="true" class="mark m3"></i><i aria-hidden="true" class="mark m4"></i><span class="map-code" id="viewName">巡游</span>
 <div class="compass" aria-label="Camera compass"><svg viewBox="0 0 68 74" aria-hidden="true"><circle cx="34" cy="39" r="25" fill="#faf7ed" fill-opacity=".8" stroke="#9ba492" stroke-width=".6"/><circle cx="34" cy="39" r="22" fill="none" stroke="#9ba492" stroke-width="2" stroke-dasharray="1 7.64"/><g id="needle" transform="rotate(0 34 39)"><path d="M34 19l5 20-5-2-5 2Z" fill="#a64e35"/><path d="M34 59l5-20-5 2-5-2Z" fill="#647967"/><text x="34" y="12" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11" fill="#364f40">N</text></g><circle cx="34" cy="39" r="2" fill="#f9f4e8" stroke="#4e6553"/></svg></div><div class="scale">20 m<i id="scaleLine"></i></div><div class="loading" id="loading" role="status">正在打开…</div></div>
 <div class="control-area"><p class="gesture"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-3 6-7 6-3 0-5-1-7-4l-3-4a1.7 1.7 0 0 1 2.5-2Z"/></svg> <span id="hint"></span></p></div></main>
 <footer class="foot"><div class="metric"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21Zm4-3 2 2m1-5 2 2m1-5 2 2"/></svg> 170 × 170 m</div><div><a href="https://docs.3dbag.nl/en/copyright/" target="_blank" rel="noopener">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span class="foot-extra"> · PDOK · Gemeente Amsterdam</span></div></footer>
@@ -296,10 +285,6 @@ let SUN=norm([-.47,-.63,.91]);
 let SUN_ELEV=1;   // 0 when the sun is below the horizon (true night): city.js fades building/tree shadows out by this
 // time-of-day (hour 0-23): rotates the sun's azimuth through the day and lowers it near dawn/dusk. This is an
 // illustrative fixed schedule (dawn 5-6, dusk 18.5-19.5), not Shanghai's true solar position for any given date.
-// elev is continuous with the painter's own night/dusk windows (sunrise 5-6, sunset 18.5-19.5): it ramps from 0 at
-// the edge of full night up to the matching point on the daytime curve, so there is no seam, and it is exactly 0
-// whenever SEASON.night's dusk fraction is exactly 1 (true night) -- before that fix elev never reached 0 at all,
-// so a building kept casting a full shadow straight through the night.
 function setSunHour(h){
   const hh=((h%24)+24)%24, SR0=5, SR1=6, SS0=18.5, SS1=19.5;
   let elev;
@@ -310,10 +295,6 @@ function setSunHour(h){
   SUN_ELEV=elev;
   const az=(hh/24)*Math.PI*2-2.1;
   SUN=norm([Math.cos(az)*(1-elev*.35),Math.sin(az)*(1-elev*.35),Math.max(elev,.02)]);
-  // shadows (cast via the separate SH/L pair in castShadow) were never wired to the sun at all before this: SH
-  // stayed at its startup value [0,0], so every shadow in the scene was cast straight down with no sideways offset,
-  // regardless of the hour. Shadows fall AWAY from the sun, so the offset direction is the negative of the sun's
-  // azimuth; a lower sun (small elev) must give a longer offset, not a shorter one, hence (1-elev) rather than elev.
   if(elev<=0){SH=[0,0]}else{const shLen=SHADOW_K*(0.35+1.25*(1-elev));SH=[-Math.cos(az)*shLen,-Math.sin(az)*shLen]}
   L=norm([-SH[0],-SH[1],1]);
 }
@@ -2095,12 +2076,6 @@ function paintSingaporeElevation(g,id){
   const box=(x,y,w,d,c)=>{g.fillStyle=c;g.fillRect(x,y,w,d)};
   const poly=(ps,c)=>{g.fillStyle=c;g.beginPath();ps.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
   const side=dot(n,SUN)>.14,shade=c=>nightCol(side?c:mix(c,'#8e839a',.19));
-  // v14 fixed the all-dark-column bug (a continuous-seed hash clustered badly for some facades) by counting
-  // windows in paint order instead -- but counting every Nth window exactly makes the lit windows line up into
-  // a visibly regular diagonal/straight pattern across the facade (v15 complaint). Use an integer-avalanche hash
-  // of the window's own index against the facade's seed instead: unlike the old continuous-seed sine hash, a
-  // bit-mixing hash of small integers doesn't cluster for any particular spacing, and unlike a counter it has no
-  // periodicity, so the lit windows read as scattered, not lined up.
   const lit=i=>{ if(!SEASON.night) return false;
     let h=(Math.imul(i|0,374761393)^Math.imul(F.seed|0,668265263))|0;
     h=Math.imul(h^(h>>>15),2246822519); h=Math.imul(h^(h>>>13),3266489917); h^=h>>>16;
@@ -2949,8 +2924,6 @@ function renderFrame(m){
   pictureBook=book;
   if(SEASON_ID!==m.season)setSeason(m.season);
   else if(changed)setGroundColours(SEASON);
-  // time-of-day (hour 0-23, from the page's slider; defaults to the real local hour): rotates the sun for daytime
-  // shading and blends to the night palette through a 1-hour dawn/dusk, on top of whatever the season/occasion sets.
   {const hh=((m.hour??12)%24+24)%24, dusk=hh>=19.5||hh<5?1:hh>=18.5?1-(19.5-hh):(hh>=5&&hh<6?hh-5:0);
    SEASON.night=Math.max(SEASON._baseNight||0,dusk);setSunHour(hh);}
   const width=Math.max(1,Math.round(FIG_W*m.dpr)),height=Math.max(1,Math.round(FIG_H*m.dpr));
@@ -3130,14 +3103,20 @@ function resetTouch(){const p=[...touches.values()];baseline=p.length?{x:p[0].x,
 let pxPer20=0;   // screen px per 20 m along the screen's x axis, from the last frame (two-finger pan)
 function panBy(b,dx,dy){if(!pxPer20)return;const k=20/pxPer20,t=camera.yaw*Math.PI/180,sp=Math.max(.2,Math.sin(Math.max(6,Math.min(78,camera.pitch))*Math.PI/180)),a=-dx*k,c=-dy*k/sp,st=Math.sin(t),ct=Math.cos(t),h=size/2;
   goal.x=Math.max(-h,Math.min(h,b.cx-a*st+c*ct));goal.y=Math.max(-h,Math.min(h,b.cy+a*ct+c*st))}
-canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});resetTouch()};
+let tapStartX=0,tapStartY=0,tapMoved=false,tapDown=false;
+const portraitNow=()=>matchMedia('(orientation: portrait)').matches;
+canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});resetTouch();
+  if(touches.size===1){tapStartX=e.clientX;tapStartY=e.clientY;tapMoved=false;tapDown=true}else tapDown=false};
 canvas.onpointermove=e=>{
   if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...touches.values()],b=baseline;
+  if(tapDown && Math.hypot(e.clientX-tapStartX,e.clientY-tapStartY)>6)tapMoved=true;
   if(p.length===2){freeView();goal.zoom=Math.max(minZoom,Math.min(maxZoom,b.zoom*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/b.dist));panBy(b,(p[0].x+p[1].x)/2-b.mx,(p[0].y+p[1].y)/2-b.my)}
   else if(p.length===1 && Math.hypot(p[0].x-b.x,p[0].y-b.y)>2){freeView();goal.yaw=b.yaw-(p[0].x-b.x)*.36;goal.pitch=Math.max(12,Math.min(74,b.pitch+(p[0].y-b.y)*.22))}
   redraw();
 };
-canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{touches.delete(e.pointerId);resetTouch()};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+  if(tapDown && !tapMoved && touches.size===1 && portraitNow())document.body.classList.toggle('tap-open');
+  tapDown=false;touches.delete(e.pointerId);resetTouch()};
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode===1?16:1)))*.0018))},{passive:false});
 for(const evt of ['gesturestart','gesturechange'])canvas.addEventListener(evt,e=>e.preventDefault(),{passive:false});
 canvas.ondblclick=()=>setView('cine');
@@ -3208,16 +3187,9 @@ function tick(now){
 }
 const THEME_KEY='wkTheme';
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-// v19: "跟随系统" (system) was set verbatim as data-theme="system" on <html> -- but every component's dark
-// styling (chips, buttons, panels, dropdowns...) is keyed off the literal attribute selector
-// [data-theme="dark"], which never matches "system". Only the page background variables (gated by
-// prefers-color-scheme, not by this attribute) updated, so the page looked half-dark: dark backdrop, still
-// light chips/buttons. Resolve "system" to the OS's actual current preference (dark or light) right away, so
-// the DOM attribute itself is always literally "dark" or "light" and every component override fires correctly;
-// keep the user's chosen *preference* ("system") separately for the button label and localStorage, and react
-// live if the OS preference changes while "system" is selected.
+const isPortrait=()=>matchMedia('(orientation: portrait)').matches;
 function applyTheme(t){
-  const actual=t==='system'?(sysDark()?'dark':'light'):t;
+  const actual=isPortrait()?'light':(t==='system'?(sysDark()?'dark':'light'):t);
   document.documentElement.dataset.theme=actual;
   try{localStorage.setItem(THEME_KEY,t)}catch(e){}
   if($('themeBtn'))$('themeBtn').textContent=t==='dark'?'夜间':t==='light'?'日间':'跟随系统';
@@ -3226,7 +3198,11 @@ let uiTheme='system';try{uiTheme=localStorage.getItem(THEME_KEY)||'system'}catch
 applyTheme(uiTheme);
 if($('themeBtn'))$('themeBtn').onclick=()=>{uiTheme=uiTheme==='system'?'light':uiTheme==='light'?'dark':'system';applyTheme(uiTheme)};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(uiTheme==='system')applyTheme('system')})}catch(e){}
-document.addEventListener('keydown',e=>{if(e.target&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key.toLowerCase()==='h'){e.preventDefault();document.body.classList.toggle('hide-chrome')}});
+try{matchMedia('(orientation: portrait)').addEventListener('change',()=>applyTheme(uiTheme))}catch(e){}
+function toggleFullscreen(){document.body.classList.toggle('hide-chrome');if(!document.body.classList.contains('hide-chrome'))document.body.classList.remove('tap-open')}
+if($('fsBtn'))$('fsBtn').onclick=toggleFullscreen;
+document.addEventListener('keydown',e=>{if(e.target&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key.toLowerCase()==='h'){e.preventDefault();toggleFullscreen()}});
+if(isPortrait())document.body.classList.add('hide-chrome');
 selectSeason(season);setPlay(playing);requestAnimationFrame(tick);
 
 </script>

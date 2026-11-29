@@ -111,6 +111,22 @@ body.hide-chrome{background:var(--paper)}
 .control-area{bottom:6px!important}
 .gesture{display:none!important}
 
+/* v18: portrait-phone fix. The base template only reflows the sidebar into a single stacked column when
+   max-width:760px matches -- on a real phone in portrait that can fail to trigger (the browser's reported CSS
+   width can exceed 760 from zoom/DPI/chrome, or on a larger phone/small tablet), leaving the rail pinned as a
+   left-hand desktop sidebar that covers the whole drawing. Switch on orientation instead of a width guess, so
+   this is reliable regardless of the exact reported width, and scope it tightly to orientation:portrait so
+   landscape (phone or desktop) is completely unaffected -- it keeps exactly the layout from before this fix. */
+@media (orientation: portrait){
+ .workspace{display:flex;flex-direction:column;height:calc(100% - 64px)!important}
+ .rail{position:relative;inset:auto;overflow-y:auto;overflow-x:visible;width:auto;max-width:none;max-height:42vh;flex:none;padding:9px 9px 0}
+ .stage{position:relative;flex:1;min-height:0;inset:auto;margin:0 1px 8px;bottom:auto!important}
+ .control-area{position:relative;left:auto!important;right:auto!important;bottom:auto!important;margin:0 0 8px}
+ .compass{position:absolute;top:auto;right:12px;bottom:4px}
+ .map-code,.mark{display:none}
+ .views{max-width:100%}
+}
+
 </style></head><body>
 
 

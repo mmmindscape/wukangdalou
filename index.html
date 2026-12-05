@@ -1,5 +1,475 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f8f5eb"><meta name="description" content="手绘等轴测微缩街景：上海武康路与武康大楼。可旋转缩放，切换四季、春节、落叶景观道和圣诞雪天。"><title>Mini City</title>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#f8f5eb"><meta name="description" content="手绘等轴测微缩街景：上海武康路与武康大楼。可旋转缩放，切换四季、春节、落叶景观道和圣诞雪天。"><title>Mini City</title>
 <style>
 :root{--paper:#f6f3e9;--panel:#fffcf3;--ink:#263c35;--muted:#626c60;--rule:#cfcfc0;--rust:#ac4931;--green:#36594b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{color:var(--ink);font:14px/1.4 var(--sans);background:var(--paper)}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}button:disabled{opacity:.35;cursor:default}svg{display:block}button svg,.tool svg,.symbol{width:17px;height:17px;flex:none}button{touch-action:manipulation}a{color:var(--green);text-underline-offset:2px}[hidden]{display:none!important}
@@ -136,20 +606,20 @@ body.hide-chrome{background:var(--paper)}
 </style></head><body>
 
 
-<header class="top"><div class="identity"><span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g stroke="#3d4a40" stroke-width="1.4"><path d="M6 40V18l7-5 7 5v22Z" fill="#cfd9c0"/><path d="M20 40V10l8-6 8 6v30Z" fill="#e3b98a"/><path d="M36 40V22l6-4 4 4v18Z" fill="#c98a6b"/></g><g fill="#3d4a40"><rect x="9" y="22" width="3" height="3"/><rect x="15" y="22" width="3" height="3"/><rect x="9" y="29" width="3" height="3"/><rect x="15" y="29" width="3" height="3"/><rect x="24" y="14" width="3" height="3"/><rect x="30" y="14" width="3" height="3"/><rect x="24" y="22" width="3" height="3"/><rect x="30" y="22" width="3" height="3"/><rect x="24" y="30" width="3" height="3"/><rect x="30" y="30" width="3" height="3"/><rect x="38" y="26" width="2.5" height="3"/><rect x="38" y="33" width="2.5" height="3"/></g><path d="M3 40h42" stroke="#3d4a40" stroke-width="1.6"/></svg></span><span class="wordmark">Mini City</span></div><nav class="city-nav" aria-label="Place"><a aria-current="page" id="placeTab" href="#"></a></nav><div class="topnav"><div class="status" id="status"><i></i><span>实时模拟</span></div><button id="notesBtn" aria-label="资料说明" class="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2v15"/></svg><span>资料说明</span></button></div></header>
+<header class="top"><div class="identity"><span class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g stroke="#3d4a40" stroke-width="1.4"><path d="M6 40V18l7-5 7 5v22Z" fill="#cfd9c0"></path><path d="M20 40V10l8-6 8 6v30Z" fill="#e3b98a"></path><path d="M36 40V22l6-4 4 4v18Z" fill="#c98a6b"></path></g><g fill="#3d4a40"><rect x="9" y="22" width="3" height="3"></rect><rect x="15" y="22" width="3" height="3"></rect><rect x="9" y="29" width="3" height="3"></rect><rect x="15" y="29" width="3" height="3"></rect><rect x="24" y="14" width="3" height="3"></rect><rect x="30" y="14" width="3" height="3"></rect><rect x="24" y="22" width="3" height="3"></rect><rect x="30" y="22" width="3" height="3"></rect><rect x="24" y="30" width="3" height="3"></rect><rect x="30" y="30" width="3" height="3"></rect><rect x="38" y="26" width="2.5" height="3"></rect><rect x="38" y="33" width="2.5" height="3"></rect></g><path d="M3 40h42" stroke="#3d4a40" stroke-width="1.6"></path></svg></span><span class="wordmark">Mini City</span></div><nav class="city-nav" aria-label="Place"><a aria-current="page" id="placeTab" href="#"></a></nav><div class="topnav"><div class="status" id="status"><i></i><span>实时模拟</span></div><button id="notesBtn" aria-label="资料说明" class="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2v15"></path></svg><span>资料说明</span></button></div></header>
 <main class="workspace">
-<aside class="rail" aria-label="Street atlas controls"><section class="paper info"><div class="stamp-line"><span>The Netherlands</span><i class="flag" aria-hidden="true"></i></div><h1 id="cityName">Amsterdam</h1><p class="location">Reguliersgracht × Keizersgracht</p><div class="coords"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg> 52.36345° N &nbsp; 4.89598° E</div>
-<div class="season-box"><h2 class="subhead">Season</h2><div class="season-scroll"><div id="chips" class="chips" role="group" aria-label="Season"><button class="chip" data-s="spring"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m0 6c-5 0-6-3-6-5 4 0 6 2 6 5m0-2c4 0 6-2 6-4-3 0-6 1-6 4"/><path d="M12 9c-5 1-7-3-4-4-1-3 3-5 4-2 2-3 5-1 4 2 3 1 1 5-4 4Z" fill="#e8c5b1"/></svg> Spring</button><button class="chip" data-s="summer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.1" fill="#f3d492"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg> Summer</button><button class="chip" data-s="autumn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C9 3 3 7 5 14c2 7 13 4 15-11Z" fill="#eac29b"/><path d="M3 21 15 9m-5 5v-4"/></svg> Autumn</button><button class="chip" data-s="winter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.5 7l17 10m-17 0 17-10M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1V6m10 12v-3l3-1M4 14l3 1v3M17 6v3l3 1"/></svg> Winter</button></div><div class="events"><div class="select-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 8 4 14 0v10c-6 4-9-4-14 0"/></svg><select id="event" aria-label="Special scenes"><option value="">Special scenes</option><option value="kings">King’s Day</option><option value="frozen">Frozen canals</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div><button class="chip" id="snow" hidden>+ Snow</button></div><div class="time-row"><span class="time-label">时间</span><input type="range" id="hourSlider" min="0" max="23" step="1" value="12"><output id="hourOut">12:00</output></div></div><div class="note" id="note" aria-live="polite"></div></div></section>
-<section class="paper field-key"><button class="key-toggle" id="keyToggle" aria-controls="keyBody" aria-expanded="true">图例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button><div class="key-body" id="keyBody">
-<button class="row" data-f="buildings" aria-label="Fly to the buildings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="1.25"><path d="M22 18.1 29 7.8l5.4 7.6v21l-12.4-2Z" fill="#e9b56f" stroke="#906843"/><path d="m29 7.8 5.1-1.1 6.5 6.4-6.2 2.3Z" fill="#807d87" stroke="#555764"/><path d="m34.4 15.4 6.2-2.3v21l-6.2 2.3Z" fill="#c98b58" stroke="#906843"/><path d="m6.5 37.3 14.8 3.2v-24l-2.6-.6v-3l-2.3-.5V9.6L13.6 9v2.7l-2.6-.6v2.8l-2.4-.5v2.8l-2.1-.4Z" fill="#e18972" stroke="#985a4a"/><path d="m21.3 16.5 6.3-2.6-7.1-7.3L16.4 9.6v2.8l2.3.5v3Z" fill="#996b63" stroke="#785954"/><path d="m21.3 40.5 6.3-3V13.9l-6.3 2.6Z" fill="#bb7362" stroke="#985a4a"/></g><path d="m9.4 19.7 2.6.5v3.5l-2.6-.6Zm5.9 1.3 2.7.5V25l-2.7-.6Zm-5.9 5.3 2.6.5v3.6l-2.6-.6Z" fill="#f9e4b8"/><path d="m15.2 39.1 3 .7v-8.3l-3-.7Z" fill="#5c6460"/><path d="m29.8 19.1.1 3.7m-.1 3.5.1 3.7" stroke="#fff0c8" stroke-width="2.2"/><path d="m5.6 38 15.8 3.3 6.5-3.3" stroke="#806b59" stroke-width="1.3"/></svg><span class="row-label"><strong>Buildings</strong><small>3DBAG</small></span><span class="count">98</span><span class="arrow">↗</span></button>
-<button class="row" data-f="trees" aria-label="Fly to the registered trees"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m11.2 39.2 10.3-3.3 12.7 3.5-10.2 4Z" fill="#d9d7b3"/><path d="m20.3 27.6 4.8.2-.5 10.4 2.1 1.5-4.3.7-2.8-.7 1.4-1.4Z" fill="#aa7961" stroke="#755748" stroke-width="1.15"/><path d="M10.7 25.4c-3.5-1.3-3.7-6.1.1-8.3-.8-3.7 2.3-7 6-6.7 1.1-4.1 6-5.8 9.9-3.4 3.6-1 7.1 1.8 7.4 5.1 3.2 1.1 4.8 4.4 3.9 7.3 3.5 4.2.4 9.6-4 9.6-2 3.5-6.2 4.8-9.9 2.9-4.8 2.3-9.1.2-9.8-2.7-2.2-.4-3.4-1.7-3.6-3.8Z" fill="#8ca879" stroke="#5b765a" stroke-width="1.3"/><path d="M10.8 21.6c-1.2-2.3.7-4.9 3.1-5.3-.3-2.8 2.1-4.7 4.8-4.4 1.7-3.1 5.2-3.8 7.5-2.1 2.6-.5 4.9 1.1 5.3 3.3-1.8-.2-3.6 1.3-3.9 3.3-3.7-1.1-6.4.9-6.7 3.6-2.2-.1-4 1.2-4.2 3.4-2.1-1.5-3.8-1.7-5.9-1.8Z" fill="#c1ce91"/><path d="m14.2 16.6 2.4-1.2m7.5-3.4 2.6 1m-3.1 11.5 2.4-1.5m5.2-3.5 2.3 1" stroke="#6d885d" stroke-width="1.1" opacity=".8"/></svg><span class="row-label"><strong>Registered trees</strong><small>Amsterdam tree register</small></span><span class="count">43</span><span class="arrow">↗</span></button>
-<button class="row" data-f="bridges" aria-label="Fly to the bridges"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 34.6 14.4-7.2 26.4 3.4-15.1 9.4Z" fill="#a7cecb"/><path d="m7.1 36.8 7.4 1.1m17.3-1.3 5.1-2.7" stroke="#6e9fac" stroke-width="1.2"/><path d="m4.6 27.1 6.5-4c8.2-7 16.1-8 24.4-11.5l6.1 2.4-10.2 7.6-18.9 8.1Z" fill="#e2baa0" stroke="#996b5a" stroke-width="1.2"/><path d="m6.3 26.9 5.7 2.6v6l-5.7-2Z" fill="#b67e6e" stroke="#986352" stroke-width="1.2"/><path d="M12 29.5c9.3-7.5 18.7-10.1 29.6-15.5v8.4l-5.3 2.7c-.8-8.7-11.8-4.4-15 6.8L12 36Z" fill="#d59179" stroke="#986352" stroke-width="1.2"/><path d="M20.9 31.6c2.8-11.2 14.7-15.6 15.9-6.7" stroke="#ffe1b0" stroke-width="2.3"/><path d="M12.1 26.9c9.6-7.3 19.2-10.2 29.3-15.2m-28.8 18 .1-5m7.2.4v-5.5m8-.1v-5.4m7.1 2.5v-5.4m6.1 2.6v-4.2" stroke="#697369" stroke-width="1.2"/></svg><span class="row-label"><strong>Bridges</strong><small>BGT · OpenStreetMap</small></span><span class="count">3</span><span class="arrow">↗</span></button>
-<button class="row" data-f="water" aria-label="Fly to the canals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#75a5ac" stroke-width="1.3"><path d="m4.6 32.4 5.4 1.8 3.6-1.1m10.8 6.1 4.7 1.1 6.3-2m-1.2-7.3 6.9-2.5 3.1.6"/><path d="m7.8 37.2 2.8.8 2.5-.9" opacity=".65"/></g><path d="m5.4 24.9 6.5-4.6 18.9.7 11.5 2-5.5 5-17.9 5.4Z" fill="#e4ae82" stroke="#986b57" stroke-width="1.2"/><path d="m5.4 24.9 13.9 4.2 23-6.1-5.2 6.8-18.1 5.8-8.8-3.4Z" fill="#cc7961" stroke="#965944" stroke-width="1.25"/><path d="m19.3 29.1-.3 6.5 18.1-5.8 5.2-6.8Z" fill="#af6656" stroke="#965944" stroke-width="1.1"/><path d="m13 23.7.4-5.3 4.1-4 12.3 2.8 2.4 5.5-10.9 3.4Z" fill="#f6dfad" stroke="#907959" stroke-width="1.2"/><path d="m13.4 18.4 4.1-4 12.3 2.8-3.7 3.6Z" fill="#f8ebce" stroke="#907959" stroke-width="1.05"/><path d="m15.6 19.6 4.1 1v2.9l-4.1-1Zm6.3 1.5 3.3.8-.4 2.9-2.9-.8Zm5.4-.2 2.1-1.8 1.2 2.9-3.1 1.1Z" fill="#85aaac"/></svg><span class="row-label"><strong>Canals</strong><small>BGT · OpenStreetMap</small></span><span class="count">2</span><span class="arrow">↗</span></button><p class="key-help">点一项，镜头飞到近处。</p></div></section><div class="views" id="views" role="group" aria-label="Camera views"></div></aside>
-<div class="stage" id="stage"><nav class="tools" aria-label="Camera and simulation"><button class="tool play" id="play" aria-label="Pause simulation" title="Pause simulation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3.3"/></svg></button><div class="select-wrap view-select" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg><select id="view" aria-label="Camera view"><option value="iso">Isometric</option><option value="cine">Cinematic</option><option value="bridges">Bridge view</option><option value="quay">Along the quay</option><option value="bird">Bird’s-eye</option><option value="free" hidden>Free view</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div><button class="tool" id="fsBtn" type="button" title="全屏（H）"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4"/></svg></button><i class="divider"></i><button class="tool" id="zOut" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><output class="zoom-value" id="zoom">100%</output><button class="tool" id="zIn" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><i class="divider"></i><button class="theme-btn" id="themeBtn" type="button" title="日间／夜间／跟随系统">跟随系统</button></nav><canvas id="fig" tabindex="0" aria-label="Interactive Amsterdam diorama. Use arrow keys to turn, plus and minus to zoom, and Home to reset."></canvas><i aria-hidden="true" class="mark m1"></i><i aria-hidden="true" class="mark m2"></i><i aria-hidden="true" class="mark m3"></i><i aria-hidden="true" class="mark m4"></i><span class="map-code" id="viewName">巡游</span>
-<div class="compass" aria-label="Camera compass"><svg viewBox="0 0 68 74" aria-hidden="true"><circle cx="34" cy="39" r="25" fill="#faf7ed" fill-opacity=".8" stroke="#9ba492" stroke-width=".6"/><circle cx="34" cy="39" r="22" fill="none" stroke="#9ba492" stroke-width="2" stroke-dasharray="1 7.64"/><g id="needle" transform="rotate(0 34 39)"><path d="M34 19l5 20-5-2-5 2Z" fill="#a64e35"/><path d="M34 59l5-20-5 2-5-2Z" fill="#647967"/><text x="34" y="12" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11" fill="#364f40">N</text></g><circle cx="34" cy="39" r="2" fill="#f9f4e8" stroke="#4e6553"/></svg></div><div class="scale">20 m<i id="scaleLine"></i></div><div class="loading" id="loading" role="status">正在打开…</div></div>
-<div class="control-area"><p class="gesture"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-3 6-7 6-3 0-5-1-7-4l-3-4a1.7 1.7 0 0 1 2.5-2Z"/></svg> <span id="hint"></span></p></div></main>
-<footer class="foot"><div class="metric"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21Zm4-3 2 2m1-5 2 2m1-5 2 2"/></svg> 170 × 170 m</div><div><a href="https://docs.3dbag.nl/en/copyright/" target="_blank" rel="noopener">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span class="foot-extra"> · PDOK · Gemeente Amsterdam</span></div></footer>
-<dialog id="notes"><div class="dialog-head"><h2>资料说明</h2><button id="closeNotes" class="tool" aria-label="关闭资料说明"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="dialog-body"><dl class="source-list">
+<aside class="rail" aria-label="Street atlas controls"><section class="paper info"><div class="stamp-line"><span>The Netherlands</span><i class="flag" aria-hidden="true"></i></div><h1 id="cityName">Amsterdam</h1><p class="location">Reguliersgracht × Keizersgracht</p><div class="coords"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.2"></circle></svg> 52.36345° N &nbsp; 4.89598° E</div>
+<div class="season-box"><h2 class="subhead">Season</h2><div class="season-scroll"><div id="chips" class="chips" role="group" aria-label="Season"><button class="chip" data-s="spring"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10m0 6c-5 0-6-3-6-5 4 0 6 2 6 5m0-2c4 0 6-2 6-4-3 0-6 1-6 4"></path><path d="M12 9c-5 1-7-3-4-4-1-3 3-5 4-2 2-3 5-1 4 2 3 1 1 5-4 4Z" fill="#e8c5b1"></path></svg> Spring</button><button class="chip" data-s="summer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.1" fill="#f3d492"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"></path></svg> Summer</button><button class="chip" data-s="autumn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C9 3 3 7 5 14c2 7 13 4 15-11Z" fill="#eac29b"></path><path d="M3 21 15 9m-5 5v-4"></path></svg> Autumn</button><button class="chip" data-s="winter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.5 7l17 10m-17 0 17-10M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1V6m10 12v-3l3-1M4 14l3 1v3M17 6v3l3 1"></path></svg> Winter</button></div><div class="events"><div class="select-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 8 4 14 0v10c-6 4-9-4-14 0"></path></svg><select id="event" aria-label="Special scenes"><option value="">Special scenes</option><option value="kings">King’s Day</option><option value="frozen">Frozen canals</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></div><button class="chip" id="snow" hidden="">+ Snow</button></div><div class="time-row"><span class="time-label">时间</span><input type="range" id="hourSlider" min="0" max="23" step="1" value="12"><output id="hourOut">12:00</output></div></div><div class="note" id="note" aria-live="polite"></div></div></section>
+<section class="paper field-key"><button class="key-toggle" id="keyToggle" aria-controls="keyBody" aria-expanded="true">图例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></button><div class="key-body" id="keyBody">
+<button class="row" data-f="buildings" aria-label="Fly to the buildings"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="1.25"><path d="M22 18.1 29 7.8l5.4 7.6v21l-12.4-2Z" fill="#e9b56f" stroke="#906843"></path><path d="m29 7.8 5.1-1.1 6.5 6.4-6.2 2.3Z" fill="#807d87" stroke="#555764"></path><path d="m34.4 15.4 6.2-2.3v21l-6.2 2.3Z" fill="#c98b58" stroke="#906843"></path><path d="m6.5 37.3 14.8 3.2v-24l-2.6-.6v-3l-2.3-.5V9.6L13.6 9v2.7l-2.6-.6v2.8l-2.4-.5v2.8l-2.1-.4Z" fill="#e18972" stroke="#985a4a"></path><path d="m21.3 16.5 6.3-2.6-7.1-7.3L16.4 9.6v2.8l2.3.5v3Z" fill="#996b63" stroke="#785954"></path><path d="m21.3 40.5 6.3-3V13.9l-6.3 2.6Z" fill="#bb7362" stroke="#985a4a"></path></g><path d="m9.4 19.7 2.6.5v3.5l-2.6-.6Zm5.9 1.3 2.7.5V25l-2.7-.6Zm-5.9 5.3 2.6.5v3.6l-2.6-.6Z" fill="#f9e4b8"></path><path d="m15.2 39.1 3 .7v-8.3l-3-.7Z" fill="#5c6460"></path><path d="m29.8 19.1.1 3.7m-.1 3.5.1 3.7" stroke="#fff0c8" stroke-width="2.2"></path><path d="m5.6 38 15.8 3.3 6.5-3.3" stroke="#806b59" stroke-width="1.3"></path></svg><span class="row-label"><strong>Buildings</strong><small>3DBAG</small></span><span class="count">98</span><span class="arrow">↗</span></button>
+<button class="row" data-f="trees" aria-label="Fly to the registered trees"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m11.2 39.2 10.3-3.3 12.7 3.5-10.2 4Z" fill="#d9d7b3"></path><path d="m20.3 27.6 4.8.2-.5 10.4 2.1 1.5-4.3.7-2.8-.7 1.4-1.4Z" fill="#aa7961" stroke="#755748" stroke-width="1.15"></path><path d="M10.7 25.4c-3.5-1.3-3.7-6.1.1-8.3-.8-3.7 2.3-7 6-6.7 1.1-4.1 6-5.8 9.9-3.4 3.6-1 7.1 1.8 7.4 5.1 3.2 1.1 4.8 4.4 3.9 7.3 3.5 4.2.4 9.6-4 9.6-2 3.5-6.2 4.8-9.9 2.9-4.8 2.3-9.1.2-9.8-2.7-2.2-.4-3.4-1.7-3.6-3.8Z" fill="#8ca879" stroke="#5b765a" stroke-width="1.3"></path><path d="M10.8 21.6c-1.2-2.3.7-4.9 3.1-5.3-.3-2.8 2.1-4.7 4.8-4.4 1.7-3.1 5.2-3.8 7.5-2.1 2.6-.5 4.9 1.1 5.3 3.3-1.8-.2-3.6 1.3-3.9 3.3-3.7-1.1-6.4.9-6.7 3.6-2.2-.1-4 1.2-4.2 3.4-2.1-1.5-3.8-1.7-5.9-1.8Z" fill="#c1ce91"></path><path d="m14.2 16.6 2.4-1.2m7.5-3.4 2.6 1m-3.1 11.5 2.4-1.5m5.2-3.5 2.3 1" stroke="#6d885d" stroke-width="1.1" opacity=".8"></path></svg><span class="row-label"><strong>Registered trees</strong><small>Amsterdam tree register</small></span><span class="count">43</span><span class="arrow">↗</span></button>
+<button class="row" data-f="bridges" aria-label="Fly to the bridges"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 34.6 14.4-7.2 26.4 3.4-15.1 9.4Z" fill="#a7cecb"></path><path d="m7.1 36.8 7.4 1.1m17.3-1.3 5.1-2.7" stroke="#6e9fac" stroke-width="1.2"></path><path d="m4.6 27.1 6.5-4c8.2-7 16.1-8 24.4-11.5l6.1 2.4-10.2 7.6-18.9 8.1Z" fill="#e2baa0" stroke="#996b5a" stroke-width="1.2"></path><path d="m6.3 26.9 5.7 2.6v6l-5.7-2Z" fill="#b67e6e" stroke="#986352" stroke-width="1.2"></path><path d="M12 29.5c9.3-7.5 18.7-10.1 29.6-15.5v8.4l-5.3 2.7c-.8-8.7-11.8-4.4-15 6.8L12 36Z" fill="#d59179" stroke="#986352" stroke-width="1.2"></path><path d="M20.9 31.6c2.8-11.2 14.7-15.6 15.9-6.7" stroke="#ffe1b0" stroke-width="2.3"></path><path d="M12.1 26.9c9.6-7.3 19.2-10.2 29.3-15.2m-28.8 18 .1-5m7.2.4v-5.5m8-.1v-5.4m7.1 2.5v-5.4m6.1 2.6v-4.2" stroke="#697369" stroke-width="1.2"></path></svg><span class="row-label"><strong>Bridges</strong><small>BGT · OpenStreetMap</small></span><span class="count">3</span><span class="arrow">↗</span></button>
+<button class="row" data-f="water" aria-label="Fly to the canals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#75a5ac" stroke-width="1.3"><path d="m4.6 32.4 5.4 1.8 3.6-1.1m10.8 6.1 4.7 1.1 6.3-2m-1.2-7.3 6.9-2.5 3.1.6"></path><path d="m7.8 37.2 2.8.8 2.5-.9" opacity=".65"></path></g><path d="m5.4 24.9 6.5-4.6 18.9.7 11.5 2-5.5 5-17.9 5.4Z" fill="#e4ae82" stroke="#986b57" stroke-width="1.2"></path><path d="m5.4 24.9 13.9 4.2 23-6.1-5.2 6.8-18.1 5.8-8.8-3.4Z" fill="#cc7961" stroke="#965944" stroke-width="1.25"></path><path d="m19.3 29.1-.3 6.5 18.1-5.8 5.2-6.8Z" fill="#af6656" stroke="#965944" stroke-width="1.1"></path><path d="m13 23.7.4-5.3 4.1-4 12.3 2.8 2.4 5.5-10.9 3.4Z" fill="#f6dfad" stroke="#907959" stroke-width="1.2"></path><path d="m13.4 18.4 4.1-4 12.3 2.8-3.7 3.6Z" fill="#f8ebce" stroke="#907959" stroke-width="1.05"></path><path d="m15.6 19.6 4.1 1v2.9l-4.1-1Zm6.3 1.5 3.3.8-.4 2.9-2.9-.8Zm5.4-.2 2.1-1.8 1.2 2.9-3.1 1.1Z" fill="#85aaac"></path></svg><span class="row-label"><strong>Canals</strong><small>BGT · OpenStreetMap</small></span><span class="count">2</span><span class="arrow">↗</span></button><p class="key-help">点一项，镜头飞到近处。</p></div></section><div class="views" id="views" role="group" aria-label="Camera views"></div></aside>
+<div class="stage" id="stage"><nav class="tools" aria-label="Camera and simulation"><button class="tool play" id="play" aria-label="Pause simulation" title="Pause simulation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3.3"></path></svg></button><div class="select-wrap view-select" hidden=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"></path></svg><select id="view" aria-label="Camera view"><option value="iso">Isometric</option><option value="cine">Cinematic</option><option value="bridges">Bridge view</option><option value="quay">Along the quay</option><option value="bird">Bird’s-eye</option><option value="free" hidden="">Free view</option></select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></div><button class="tool" id="fsBtn" type="button" title="全屏（H）"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4"></path></svg></button><i class="divider"></i><button class="tool" id="zOut" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></svg></button><output class="zoom-value" id="zoom">100%</output><button class="tool" id="zIn" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></button><i class="divider"></i><button class="theme-btn" id="themeBtn" type="button" title="日间／夜间／跟随系统">跟随系统</button></nav><canvas id="fig" tabindex="0" aria-label="Interactive Amsterdam diorama. Use arrow keys to turn, plus and minus to zoom, and Home to reset."></canvas><i aria-hidden="true" class="mark m1"></i><i aria-hidden="true" class="mark m2"></i><i aria-hidden="true" class="mark m3"></i><i aria-hidden="true" class="mark m4"></i><span class="map-code" id="viewName">巡游</span>
+<div class="compass" aria-label="Camera compass"><svg viewBox="0 0 68 74" aria-hidden="true"><circle cx="34" cy="39" r="25" fill="#faf7ed" fill-opacity=".8" stroke="#9ba492" stroke-width=".6"></circle><circle cx="34" cy="39" r="22" fill="none" stroke="#9ba492" stroke-width="2" stroke-dasharray="1 7.64"></circle><g id="needle" transform="rotate(0 34 39)"><path d="M34 19l5 20-5-2-5 2Z" fill="#a64e35"></path><path d="M34 59l5-20-5 2-5-2Z" fill="#647967"></path><text x="34" y="12" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11" fill="#364f40">N</text></g><circle cx="34" cy="39" r="2" fill="#f9f4e8" stroke="#4e6553"></circle></svg></div><div class="scale">20 m<i id="scaleLine"></i></div><div class="loading" id="loading" role="status">正在打开…</div></div>
+<div class="control-area"><p class="gesture"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-3 6-7 6-3 0-5-1-7-4l-3-4a1.7 1.7 0 0 1 2.5-2Z"></path></svg> <span id="hint"></span></p></div></main>
+<footer class="foot"><div class="metric"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21Zm4-3 2 2m1-5 2 2m1-5 2 2"></path></svg> 170 × 170 m</div><div><a href="https://docs.3dbag.nl/en/copyright/" target="_blank" rel="noopener">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span class="foot-extra"> · PDOK · Gemeente Amsterdam</span></div></footer>
+<dialog id="notes"><div class="dialog-head"><h2>资料说明</h2><button id="closeNotes" class="tool" aria-label="关闭资料说明"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"></path></svg></button></div><div class="dialog-body"><dl class="source-list">
   <dt>Buildings &amp; roofs</dt>
   <dd>The 98 building models use BAG footprints and 3DBAG LoD2.2 roof and wall surfaces. Roof colours and faint surface markings are sampled from the aerial photograph. Five small planes use the sample for their building. The original roof openings and courtyard boundaries are preserved. <a href="https://docs.3dbag.nl/en/copyright/" target="_blank" rel="noopener">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://www.pdok.nl/introductie/-/article/pdok-luchtfoto-rgb-open-" target="_blank" rel="noopener">PDOK aerial imagery</a></dd>
   <dt>Ground &amp; bridges</dt>
@@ -3195,17 +3665,24 @@ function tick(now){
 const THEME_KEY='wkTheme';
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const isPortrait=()=>matchMedia('(orientation: portrait)').matches;
+// v24 fix: the earlier "default to light in portrait" request was implemented by forcing the UI theme to
+// 'light' on EVERY call to applyTheme() whenever the page happened to be in portrait -- that also overrode the
+// user's own later clicks on the 日间/夜间/跟随系统 button, which kept calling applyTheme(t) with the user's
+// real choice only to have this line silently replace it with 'light' every time. The button looked like it
+// did nothing on a phone (day/night never visibly changed) because, in portrait, it genuinely never did
+// anything: 'actual' was always 'light' regardless of t. Fix: only use portrait as the *default* the very
+// first time there is no stored preference yet, not as a permanent override of every subsequent choice.
 function applyTheme(t){
-  const actual=isPortrait()?'light':(t==='system'?(sysDark()?'dark':'light'):t);
+  const actual=t==='system'?(sysDark()?'dark':'light'):t;
   document.documentElement.dataset.theme=actual;
   try{localStorage.setItem(THEME_KEY,t)}catch(e){}
   if($('themeBtn'))$('themeBtn').textContent=t==='dark'?'夜间':t==='light'?'日间':'跟随系统';
 }
-let uiTheme='system';try{uiTheme=localStorage.getItem(THEME_KEY)||'system'}catch(e){}
+let uiTheme='system';try{uiTheme=localStorage.getItem(THEME_KEY)}catch(e){}
+if(!uiTheme)uiTheme=isPortrait()?'light':'system';
 applyTheme(uiTheme);
 if($('themeBtn'))$('themeBtn').onclick=()=>{uiTheme=uiTheme==='system'?'light':uiTheme==='light'?'dark':'system';applyTheme(uiTheme)};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(uiTheme==='system')applyTheme('system')})}catch(e){}
-try{matchMedia('(orientation: portrait)').addEventListener('change',()=>applyTheme(uiTheme))}catch(e){}
 function toggleFullscreen(){document.body.classList.toggle('hide-chrome')}
 if($('fsBtn'))$('fsBtn').onclick=toggleFullscreen;
 document.addEventListener('keydown',e=>{if(e.target&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.key.toLowerCase()==='h'){e.preventDefault();toggleFullscreen()}});
@@ -3226,5 +3703,6 @@ if(isPortrait())document.body.classList.add('hide-chrome');
 selectSeason(season);setPlay(playing);requestAnimationFrame(tick);
 
 </script>
-</body></html>
 
+
+</body></html>
